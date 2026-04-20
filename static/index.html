@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>华语口试练习 🎤</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Loading overlay -->
+<div id="loading" class="loading-overlay hidden" aria-live="polite">
+  <div class="loading-box">
+    <div class="spinner"></div>
+    <div id="loading-msg">正在思考…</div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast hidden" role="alert"></div>
+
+<!-- ═══════════════════════════════════════════
+     WELCOME SCREEN
+     ═══════════════════════════════════════════ -->
+<div id="screen-welcome" class="screen active">
+  <header class="welcome-header">
+    <div class="app-logo">🎤</div>
+    <h1 class="app-title">华语口试练习</h1>
+    <p class="app-subtitle">PSLE Chinese Oral Practice · Singapore</p>
+  </header>
+
+  <div id="ollama-status" class="status-bar status-checking">
+    ⏳ Checking Ollama connection…
+  </div>
+
+  <div class="welcome-card">
+
+    <p class="card-label">选择练习类型 · Practice Type</p>
+    <div class="mode-cards" id="mode-cards">
+      <button class="mode-card selected" data-mode="朗读" aria-pressed="true">
+        <span class="mode-icon">📖</span>
+        <span class="mode-name">朗读短文</span>
+        <span class="mode-desc">Reading Aloud</span>
+      </button>
+      <button class="mode-card" data-mode="对话" aria-pressed="false">
+        <span class="mode-icon">🗣️</span>
+        <span class="mode-name">看图说话</span>
+        <span class="mode-desc">Conversation</span>
+      </button>
+    </div>
+
+    <p class="card-label">年级 · Level</p>
+    <div class="level-buttons" id="level-buttons">
+      <button class="level-btn" data-level="P3">P3</button>
+      <button class="level-btn" data-level="P4">P4</button>
+      <button class="level-btn active" data-level="P5">P5</button>
+      <button class="level-btn" data-level="P6">P6</button>
+    </div>
+
+    <p class="card-label">AI 模型 · Model</p>
+    <select id="model-select" class="model-select" aria-label="Select Ollama model">
+      <option value="gemma4:e4b">gemma4:e4b ✨ native audio</option>
+    </select>
+
+    <p class="card-label optional-label">主题（选填）· Topic (optional)</p>
+    <input id="topic-input" class="topic-input" type="text" placeholder="e.g. 环保 / family / sports…" maxlength="40">
+
+    <button id="start-btn" class="start-btn">
+      开始练习 &nbsp;▶
+    </button>
+
+    <div class="welcome-tips">
+      <p>🎙️ Uses <strong>Gemma 4 E4B</strong> native audio — no cloud STT needed.</p>
+      <p>🔇 Make sure your microphone is enabled in the browser.</p>
+      <p>🤖 Needs <strong>Ollama</strong> running locally on port 11434.</p>
+      <p>📦 Pull model: <code>ollama pull gemma4:e4b</code></p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PRACTICE SCREEN
+     ═══════════════════════════════════════════ -->
+<div id="screen-practice" class="screen">
+  <div id="practice-content" class="practice-content"></div>
+
+  <div id="recording-area" class="recording-area">
+    <!-- filled by JS -->
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     FEEDBACK SCREEN
+     ═══════════════════════════════════════════ -->
+<div id="screen-feedback" class="screen">
+  <div id="feedback-content" class="feedback-content"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
